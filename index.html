@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NREGA Measurement Calculator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000000;
+      color: #e0e0e0;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+    
+    .container {
+      max-width: 100%;
+      background: #000000;
+      min-height: 100vh;
+    }
+    
+    h1 {
+      text-align: center;
+      padding: 1px 1px;
+      background: #00FF00;
+      color: #1a1a1a;
+      font-family: 'Biome', 'Arial Black', 'Helvetica Bold', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin: 0;
+      border-radius: 5px 5px 18px 18px;
+    }
+    
+    .controls {
+      padding: 4px;
+      text-align: center;
+      border-bottom: 1px solid #404040;
+      background: #111111;
+      border-radius: 0 0 8px 8px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 6px 12px;
+      background: #00FF00;
+      color: #1a1a1a;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 2px;
+      font-size: 14px;
+      font-weight: 300;
+      min-width: 90px;
+      touch-action: manipulation;
+      transition: all 0.3s ease;
+    }
+    
+    .btn:hover, .btn:active {
+      background: #00cc00;
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px rgba(0, 255, 0, 0.3);
+    }
+    
+    .btn-secondary {
+      background: #404040;
+      color: #e0e0e0;
+    }
+    
+    .btn-secondary:hover, .btn-secondary:active {
+      background: #505050;
+      box-shadow: 0 4px 12px rgba(64, 64, 64, 0.3);
+    }
+    
+    .measurement-section {
+      padding: 4px;
+    }
+    
+    .measurement-card {
+      background: #111111;
+      border: 1px solid #333333;
+      border-radius: 10px;
+      margin-bottom: 1px;
+      padding: 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+    }
+    
+    .measurement-header {
+      background: #00FF00;
+      color: #1a1a1a;
+      padding: 3px 8px;
+      border-radius: 10px 10px 0 0;
+      margin: -4px -4px 4px -4px;
+      font-weight: 300;
+      text-align: center;
+      font-size: 11px;
+    }
+    
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      margin-bottom: 4px;
+      width: 100%;
+    }
+    
+    .input-group {
+      margin-bottom: 0;
+      width: 100%;
+    }
+    
+    .input-group label {
+      display: block;
+      margin-bottom: 1px;
+      font-weight: 300;
+      color: #e0e0e0;
+      font-size: 12px;
+    }
+    
+    .input-group input {
+      width: 100%;
+      padding: 3px;
+      border: 1px solid #333333;
+      border-radius: 3px;
+      font-size: 13px;
+      text-align: center;
+      background: #000000;
+      color: #e0e0e0;
+      box-sizing: border-box;
+    }
+    
+    .input-group input:focus {
+      outline: none;
+      border-color: #ffffff;
+      background: #111111;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .input-group input[readonly] {
+      background: #000000;
+      color: #ffffff;
+      font-weight: 300;
+    }
+    
+    .result-row {
+      background: #111111;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+      border: 1px solid #333333;
+    }
+    
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    
+    .result-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .result-label {
+      font-weight: 300;
+      color: #e0e0e0;
+    }
+    
+    .result-value {
+      font-weight: 300;
+      color: #ffffff;
+      font-size: 1.3rem;
+    }
+    
+    .payment-value {
+      font-weight: 300;
+      color: #00FF00;
+      font-size: 1.3rem;
+    }
+    
+    .summary {
+      padding: 6px 10px;
+      background: #111111;
+      border-top: 1px solid #333333;
+    }
+    
+    .summary h3 {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #e0e0e0;
+      font-size: 1.2rem;
+    }
+    
+    .summary-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .summary-item {
+      background: #111111;
+      padding: 6px;
+      border-radius: 5px;
+      text-align: center;
+      border: 1px solid #333333;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    
+    .summary-item h4 {
+      color: #b0b0b0;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    
+    .summary-item .value {
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #00ff00;
+    }
+    
+    .total-section {
+      background: #111111;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 20px;
+      border: 2px solid #00FF00;
+    }
+    
+    .total-section h4 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: #e0e0e0;
+      font-size: 1.4rem;
+    }
+    
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #333333;
+    }
+    
+    .total-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      font-weight: bold;
+      font-size: 1.3rem;
+    }
+    
+    .total-label {
+      font-weight: 300;
+      color: #e0e0e0;
+    }
+    
+    .total-value {
+      font-weight: 300;
+      color: #00FF00;
+    }
+    
+    /* Hide desktop elements */
+    .table-container {
+      display: none;
+    }
+    
+    /* Mobile-specific optimizations */
+    @media (max-width: 480px) {
+      .btn {
+        width: calc(50% - 10px);
+        margin: 5px;
+        font-size: 16px;
+        padding: 10px 15px;
+      }
+      
+      .summary-grid {
+        gap: 6px;
+      }
+      
+      .summary-grid > div {
+        grid-template-columns: 1fr;
+      }
+      
+      .measurement-card {
+        margin-bottom: 20px;
+      }
+      
+      .input-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      
+      .input-group {
+        margin-bottom: 0;
+      }
+    }
+    
+    /* Ensure grid works on all devices */
+    .input-row {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+    }
+    
+    @media (max-width: 480px) {
+      .input-row {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+      }
+    }
+    
+    /* Prevent zoom on input focus */
+    input[type="number"] {
+      font-size: 18px;
+    }
+  </style>
+</head>
+  <body>
+    <div class="container">
+      <div class="controls">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <label for="gangNumber" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">🏗️ Gang No. :</label>
+            <input type="text" id="gangNumber" placeholder="0" style="width: 40px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <label for="mandays" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">📅 T. mdy :</label>
+            <input type="number" id="mandays" placeholder="0" step="0.5" min="0" style="width: 40px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;" onchange="updateSummary()" oninput="updateSummary()" onkeyup="addLeadingZero(this)">
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <label for="gangName" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">👥 Gang Mate :</label>
+          <input type="text" id="gangName" placeholder="Enter gang mate" style="width: 210px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
+        </div>
+            </div>
+
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <label for="measurementCount" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">📏 No. of Measurements :</label>
+          <select id="measurementCount" style="width: 60px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;" onchange="updateMeasurementCount()">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div> 
+      </div>
+
+    <div class="measurement-section" id="measurementSection">
+      <!-- Measurement cards will be generated here -->
+    </div>
+
+    <div class="summary" id="summary" style="display: none;">
+      <div class="summary-grid">
+                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px;">
+            <div class="summary-item">
+              <h4>📦 Total Volume</h4>
+              <div class="value" id="summaryVolume">0.00 m³</div>
+            </div>
+            <div class="summary-item">
+              <h4>💰 Rs/m³</h4>
+              <input type="number" id="globalRateInput" placeholder="Enter rate" step="0.01" min="0" style="width: 100px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 18px; background: #000000; color: #00ff00;" onchange="updateGlobalRate()" oninput="updateGlobalRate()" onkeyup="addLeadingZero(this)">
+            </div>
+          </div>
+                   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 4px;">
+            <div class="summary-item">
+              <h4>💰 Total Payment</h4>
+              <div class="payment-value" id="summaryPayment">Rs 0.00</div>
+            </div>
+            <div class="summary-item">
+              <h4>📅 Total Mandays</h4>
+              <div class="value" id="summaryMandays">0</div>
+            </div>
+          </div>
+         <div class="summary-item">
+           <h4>💸 Rate of Wage</h4>
+           <div class="payment-value" id="avgPerDayPayment">Rs 0.00</div>
+         </div>
+       </div>
+      
+      <div style="display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: nowrap; margin-top: 4px; padding: 3px;">
+        <button class="btn" onclick="clearAll()" style="width: 130px; height: 40px;">Clear All</button>
+        <button class="btn" onclick="captureScreenshot()" style="background: #00FF00; color: #1a1a1a; width: 130px; height: 40px;">💾 Save</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    const measurements = [];
+    const defaultRate = 0;
+    let currentMeasurementCount = 1;
+
+    // Initialize the mobile view with measurement cards
+    function initializeMobileView() {
+      const section = document.getElementById('measurementSection');
+      section.innerHTML = '';
+      
+      for (let i = 1; i <= currentMeasurementCount; i++) {
+        const card = document.createElement('div');
+        card.className = 'measurement-card';
+        card.innerHTML = `
+          <div class="measurement-header"><h3>Measurement ${i}</h3></div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="length${i}">📏 Length (m)</label>
+              <input type="number" id="length${i}" step="0.01" placeholder="0.00" onchange="calculateMeasurement(${i})" oninput="calculateMeasurement(${i})" onkeyup="addLeadingZero(this)">
+            </div>
+            <div class="input-group">
+              <label for="breadth${i}">📐 Breadth (m)</label>
+              <input type="number" id="breadth${i}" step="0.01" placeholder="0.00" onchange="calculateMeasurement(${i})" oninput="calculateMeasurement(${i})" onkeyup="addLeadingZero(this)">
+            </div>
+          </div>
+          <div class="input-row">
+            <div class="input-group">
+              <label for="depth${i}">📏 Height (m)</label>
+<input type="number" id="depth${i}" step="0.01" placeholder="0.00" onchange="calculateMeasurement(${i})" oninput="calculateMeasurement(${i})" onkeyup="addLeadingZero(this)">
+            </div>
+            <div class="input-group">
+              <label>📦 Volume (m³)</label>
+              <div class="result-value" id="volume${i}" style="padding: 3px; border: 1px solid #333333; border-radius: 3px; background: #000000; color: #00FF00; text-align: center; font-size: 18px; font-weight: 500;">0.00 m³</div>
+            </div>
+          </div>
+
+        `;
+        section.appendChild(card);
+      }
+    }
+
+    // Function to add leading zero before decimal point
+    function addLeadingZero(input) {
+      let value = input.value;
+      if (value.startsWith('.')) {
+        input.value = '0' + value;
+      }
+    }
+
+    // Calculate individual measurement
+    function calculateMeasurement(index) {
+      const length = parseFloat(document.getElementById(`length${index}`).value) || 0;
+      const breadth = parseFloat(document.getElementById(`breadth${index}`).value) || 0;
+      const height = parseFloat(document.getElementById(`depth${index}`).value) || 0;
+
+      const volume = length * breadth * height;
+
+      document.getElementById(`volume${index}`).textContent = volume.toFixed(2) + ' m³';
+      
+      calculateTotals();
+      updateSummary();
+    }
+
+
+    
+    // Update measurement count
+    function updateMeasurementCount() {
+      const newCount = parseInt(document.getElementById('measurementCount').value);
+      currentMeasurementCount = newCount;
+      initializeMobileView();
+      clearAll();
+    }
+
+    // Calculate totals
+    function calculateTotals() {
+      let totalVolume = 0;
+
+      for (let i = 1; i <= currentMeasurementCount; i++) {
+        const volumeText = document.getElementById(`volume${i}`).textContent;
+        const volume = parseFloat(volumeText) || 0;
+        
+        totalVolume += volume;
+      }
+    }
+
+    // Update summary section
+    function updateSummary() {
+      let totalVolume = 0;
+      const rate = parseFloat(document.getElementById('globalRateInput').value) || 0;
+      const mandays = parseFloat(document.getElementById('mandays').value) || 0;
+
+      for (let i = 1; i <= currentMeasurementCount; i++) {
+        const volumeText = document.getElementById(`volume${i}`).textContent;
+        const volume = parseFloat(volumeText) || 0;
+        
+        totalVolume += volume;
+      }
+      
+      const totalPayment = totalVolume * rate;
+      const avgPerDayPayment = mandays > 0 ? totalPayment / mandays : 0;
+      
+      document.getElementById('summaryVolume').textContent = totalVolume.toFixed(2) + ' m³';
+      document.getElementById('summaryPayment').textContent = 'Rs ' + totalPayment.toFixed(2);
+      document.getElementById('summaryMandays').textContent = mandays;
+      document.getElementById('avgPerDayPayment').textContent = 'Rs ' + avgPerDayPayment.toFixed(2);
+      
+      document.getElementById('summary').style.display = 'block';
+    }
+
+    // Clear all inputs
+    function clearAll() {
+      for (let i = 1; i <= currentMeasurementCount; i++) {
+        document.getElementById(`length${i}`).value = '';
+        document.getElementById(`breadth${i}`).value = '';
+        document.getElementById(`depth${i}`).value = '';  // Height input
+        document.getElementById(`volume${i}`).textContent = '0.00 m³';
+      }
+      
+      document.getElementById('gangNumber').value = '';
+      document.getElementById('gangName').value = '';
+      document.getElementById('mandays').value = '';
+      document.getElementById('globalRateInput').value = '';
+      document.getElementById('summary').style.display = 'none';
+    }
+    
+    // Update from global rate input
+    function updateGlobalRate() {
+      updateSummary();
+    }
+    
+
+
+
+
+         // Apply global rate to all measurements
+     function applyRateToAll() {
+       const rate = parseFloat(document.getElementById('globalRateInput').value) || 0;
+       
+       // Recalculate all measurements with the new rate
+       for (let i = 1; i <= currentMeasurementCount; i++) {
+         calculateMeasurement(i);
+       }
+     }
+
+    // Initialize the mobile view when page loads
+    window.onload = function() {
+      initializeMobileView();
+    };
+
+    // Capture full page screenshot and save to storage
+    function captureScreenshot() {
+      // Show loading message
+      const originalText = document.querySelector('button[onclick="captureScreenshot()"]').textContent;
+      document.querySelector('button[onclick="captureScreenshot()"]').textContent = '💾 Saving...';
+      document.querySelector('button[onclick="captureScreenshot()"]').disabled = true;
+
+      // Create table data
+      const gangNumber = document.getElementById('gangNumber').value || 'N/A';
+      const gangName = document.getElementById('gangName').value || 'N/A';
+      const mandays = document.getElementById('mandays').value || '0';
+      const rate = document.getElementById('globalRateInput').value || '0';
+      
+      // Create table HTML
+      let tableHTML = `
+        <div style="background: #000000; color: #ffffff; padding: 20px; font-family: Arial, sans-serif;">
+          <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="color: #00FF00; margin: 0;">NREGA CALCULATOR</h2>
+            <div style="margin: 15px 0;">
+              <div style="color: #e0e0e0; font-weight: bold; font-size: 22px; margin-bottom: 5px;">Gang No.: ${gangNumber}</div>
+              <div style="color: #e0e0e0; font-weight: bold; font-size: 22px;">Gang Mate: ${gangName}</div>
+            </div>
+          </div>
+          
+          <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+            <thead>
+              <tr style="background: #111111; color: #ffffff;">
+                <th style="border: 1px solid #333333; padding: 10px; text-align: center;">Sr. No.</th>
+                <th style="border: 1px solid #333333; padding: 10px; text-align: center;">Length (m)</th>
+                <th style="border: 1px solid #333333; padding: 10px; text-align: center;">Breadth (m)</th>
+                <th style="border: 1px solid #333333; padding: 10px; text-align: center;">Height (m)</th>
+                <th style="border: 1px solid #333333; padding: 10px; text-align: center;">Volume (m³)</th>
+              </tr>
+            </thead>
+            <tbody>`;
+      
+      // Add measurement data to table
+      for (let i = 1; i <= currentMeasurementCount; i++) {
+        const length = document.getElementById(`length${i}`).value || '0';
+        const breadth = document.getElementById(`breadth${i}`).value || '0';
+        const height = document.getElementById(`depth${i}`).value || '0';
+        const volume = document.getElementById(`volume${i}`).textContent || '0.00 m³';
+        
+                 tableHTML += `
+           <tr style="background: #111111;">
+             <td style="border: 1px solid #333333; padding: 8px; text-align: center;">${i}</td>
+             <td style="border: 1px solid #333333; padding: 8px; text-align: center;">${length}</td>
+             <td style="border: 1px solid #333333; padding: 8px; text-align: center;">${breadth}</td>
+             <td style="border: 1px solid #333333; padding: 8px; text-align: center;">${height}</td>
+             <td style="border: 1px solid #333333; padding: 8px; text-align: center; color: #00FF00; font-weight: bold;">${volume}</td>
+           </tr>`;
+      }
+      
+      // Add summary section
+      const totalVolume = document.getElementById('summaryVolume').textContent || '0.00 m³';
+      const totalPayment = document.getElementById('summaryPayment').textContent || 'Rs 0.00';
+      const avgPerDayPayment = document.getElementById('avgPerDayPayment').textContent || 'Rs 0.00';
+      
+      tableHTML += `
+            </tbody>
+          </table>
+          
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px;">
+            <div style="background: #111111; padding: 10px; border: 1px solid #333333; text-align: center;">
+              <div style="color: #b0b0b0; font-size: 12px;">Total Volume</div>
+              <div style="color: #ffffff; font-size: 16px; font-weight: bold;">${totalVolume}</div>
+            </div>
+            
+            <div style="background: #111111; padding: 10px; border: 1px solid #333333; text-align: center;">
+              <div style="color: #b0b0b0; font-size: 12px;">Total Payment</div>
+              <div style="color: #00FF00; font-size: 16px; font-weight: bold;">${totalPayment}</div>
+            </div>
+            <div style="background: #111111; padding: 10px; border: 1px solid #333333; text-align: center;">
+              <div style="color: #b0b0b0; font-size: 12px;">Rate (Rs/m³)</div>
+              <div style="color: #ffffff; font-size: 16px; font-weight: bold;">${rate}</div>
+            </div>
+            <div style="background: #111111; padding: 10px; border: 1px solid #333333; text-align: center;">
+              <div style="color: #b0b0b0; font-size: 12px;">Mandays</div>
+              <div style="color: #ffffff; font-size: 16px; font-weight: bold;">${mandays}</div>
+            </div>
+          </div>
+          
+          <div style="background: #111111; padding: 15px; border: 1px solid #333333; text-align: center; margin-top: 15px;">
+            <div style="color: #b0b0b0; font-size: 14px;">Rate of Wage</div>
+            <div style="color: #00FF00; font-size: 18px; font-weight: bold;">${avgPerDayPayment}</div>
+          </div>
+        </div>`;
+
+      // Create temporary container for the table
+      const tempContainer = document.createElement('div');
+      tempContainer.innerHTML = tableHTML;
+      tempContainer.style.position = 'absolute';
+      tempContainer.style.left = '-9999px';
+      tempContainer.style.top = '0';
+      document.body.appendChild(tempContainer);
+
+      // Configure html2canvas options for the table
+      const options = {
+        allowTaint: true,
+        useCORS: true,
+        scale: 2, // Higher quality
+        backgroundColor: '#000000',
+        width: tempContainer.scrollWidth,
+        height: tempContainer.scrollHeight
+      };
+
+      html2canvas(tempContainer, options).then(function(canvas) {
+        try {
+          // Convert canvas to blob
+          canvas.toBlob(function(blob) {
+            // Create download link
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            // Generate filename with timestamp and gang info
+            const now = new Date();
+            const timestamp = now.getFullYear() + 
+                            String(now.getMonth() + 1).padStart(2, '0') + 
+                            String(now.getDate()).padStart(2, '0') + '_' +
+                            String(now.getHours()).padStart(2, '0') + 
+                            String(now.getMinutes()).padStart(2, '0') + 
+                            String(now.getSeconds()).padStart(2, '0');
+            
+            const filename = `NREGA_Gang${gangNumber}_${timestamp}.png`;
+            link.download = filename;
+            link.href = url;
+            
+            // Trigger download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            // Clean up
+            URL.revokeObjectURL(url);
+            document.body.removeChild(tempContainer);
+            
+            // Show success message
+            document.querySelector('button[onclick="captureScreenshot()"]').textContent = '✅ Saved!';
+            setTimeout(() => {
+              document.querySelector('button[onclick="captureScreenshot()"]').textContent = originalText;
+              document.querySelector('button[onclick="captureScreenshot()"]').disabled = false;
+            }, 2000);
+            
+          }, 'image/png', 0.95); // High quality PNG
+          
+        } catch (error) {
+          console.error('Screenshot error:', error);
+          alert('Failed to capture screenshot. Please try again.');
+          
+          // Clean up
+          document.body.removeChild(tempContainer);
+          
+          // Reset button
+          document.querySelector('button[onclick="captureScreenshot()"]').textContent = originalText;
+          document.querySelector('button[onclick="captureScreenshot()"]').disabled = false;
+        }
+      }).catch(function(error) {
+        console.error('html2canvas error:', error);
+        alert('Failed to capture screenshot. Please try again.');
+        
+        // Clean up
+        if (tempContainer.parentNode) {
+          document.body.removeChild(tempContainer);
+        }
+        
+        // Reset button
+        document.querySelector('button[onclick="captureScreenshot()"]').textContent = originalText;
+        document.querySelector('button[onclick="captureScreenshot()"]').disabled = false;
+      });
+    }
+   </script>
+   <h1>Visual Identity</h1>
+</body>
+</html>
