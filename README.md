@@ -1,226 +1,115 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>NREGA Measurement Calculator – Documentation</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- =======================
+     AESTHETIC PROJECT BANNER
+======================= -->
 
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #22c55e;
-      --border: #1f2933;
-    }
+<h1 align="center">📏 NREGA Measurement Calculator</h1>
+<h3 align="center">
+Offline • Mobile-First • Field-Ready Calculation Tool
+</h3>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+<br/>
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      padding: 20px;
-    }
+<p align="center">
+A clean, fast, and offline web app for calculating<br/>
+<b>earthwork volume, total payment, mandays, and wage rate</b><br/>
+under the <b>Mahatma Gandhi NREGA Scheme</b>.
+</p>
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-    }
+---
 
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
+## 🌿 About the Project
 
-    header h1 {
-      font-size: 2.4rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
+**NREGA Measurement Calculator** is built specifically for **on-field usage**  
+by mates, supervisors, and engineers.
 
-    header p {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
+The focus is on:
+- ✨ Zero confusion
+- ⚡ Instant calculation
+- 📱 One-hand mobile usage
+- 🖼️ Official-ready image reports
 
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 25px;
-      margin-bottom: 25px;
-    }
+No login. No backend. No internet required.
 
-    h2 {
-      font-size: 1.4rem;
-      margin-bottom: 15px;
-      color: var(--accent);
-    }
+---
 
-    p {
-      margin-bottom: 12px;
-      color: var(--text);
-    }
+## ⭐ Key Features
 
-    ul {
-      padding-left: 20px;
-    }
+- 📱 **Mobile-first UI** (optimized for small screens)
+- ➕ Supports **1–10 measurements**
+- 📐 Automatic **Volume Calculation (L × B × H)**
+- 💰 **Total Payment Calculation**
+- 📅 **Mandays Input**
+- 💸 **Rate of Wage Calculation**
+- 🧮 Live updates while typing
+- 🖼️ **One-tap PNG export** (official record ready)
+- 🌙 Dark theme for outdoor visibility
+- ⚡ **100% Offline**
 
-    li {
-      margin-bottom: 8px;
-      color: var(--text);
-    }
+---
 
-    code {
-      background: #020617;
-      padding: 3px 7px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      color: #93c5fd;
-    }
+## 🧑‍🏭 Use Cases
 
-    pre {
-      background: #020617;
-      padding: 15px;
-      border-radius: 10px;
-      overflow-x: auto;
-      margin-top: 10px;
-      color: #93c5fd;
-    }
+- NREGA field measurements  
+- Earthwork & excavation calculation  
+- Gang-wise wage estimation  
+- Digital Measurement Book (MB) records  
+- Sharing work proof with officials  
 
-    .tag {
-      display: inline-block;
-      background: #052e16;
-      color: #4ade80;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      margin-right: 6px;
-      margin-top: 6px;
-    }
+---
 
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
+## 🛠️ Tech Stack
 
-    @media (max-width: 600px) {
-      header h1 {
-        font-size: 1.9rem;
-      }
-    }
-  </style>
-</head>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=html,css,js&theme=light" />
+</p>
 
-<body>
-  <div class="container">
+- **HTML5** — Structure  
+- **CSS3** — Dark UI & mobile layout  
+- **Vanilla JavaScript** — Logic & calculations  
+- **html2canvas** — Screenshot export  
 
-    <header>
-      <h1>📏 MNREGA Measurement Calculator</h1>
-      <p>Mobile-first • Offline-friendly • Field-ready Web Application</p>
-    </header>
+✔ No framework  
+✔ No backend  
+✔ No database  
 
-    <section>
-      <h2>📌 Overview</h2>
-      <p>
-        <strong>NREGA Measurement Calculator</strong> is a lightweight web application
-        designed to calculate <strong>earthwork measurements and wage payments</strong>
-        under the Mahatma Gandhi National Rural Employment Guarantee Act (NREGA).
-      </p>
-      <p>
-        It helps field staff, mates, and supervisors calculate
-        <strong>volume, total payment, mandays, and wage rate</strong>
-        and export the calculation as an <strong>image report</strong>.
-      </p>
-    </section>
+---
 
-    <section>
-      <h2>✨ Features</h2>
-      <ul>
-        <li>📱 Mobile-first UI (ideal for field usage)</li>
-        <li>➕ Supports 1–10 measurements</li>
-        <li>📐 Automatic Volume Calculation (L × B × H)</li>
-        <li>💰 Total Payment calculation</li>
-        <li>📅 Mandays & Wage Rate calculation</li>
-        <li>🧮 Live calculation while typing</li>
-        <li>🖼️ One-click PNG report export</li>
-        <li>🌙 Dark theme for outdoor visibility</li>
-        <li>⚡ Fully offline (no internet required)</li>
-      </ul>
-    </section>
+## 🚀 How to Use
 
-    <section>
-      <h2>🧑‍🏭 Use Cases</h2>
-      <ul>
-        <li>NREGA Field Measurements</li>
-        <li>Earthwork & Excavation Calculations</li>
-        <li>Wage Estimation per Gang</li>
-        <li>Digital Measurement Book (MB) records</li>
-      </ul>
-    </section>
+1. Open `index.html` in any browser (Chrome recommended)
+2. Enter:
+   - Gang Number
+   - Gang Mate Name
+   - Total Mandays
+3. Select number of measurements (1–10)
+4. Enter Length, Breadth & Height
+5. Enter Rate per m³
+6. Tap **💾 Save** to download PNG report
 
-    <section>
-      <h2>🛠️ Technologies Used</h2>
-      <span class="tag">HTML5</span>
-      <span class="tag">CSS3</span>
-      <span class="tag">JavaScript</span>
-      <span class="tag">html2canvas</span>
-      <p style="margin-top: 10px;">
-        No frameworks • No backend • No database
-      </p>
-    </section>
+---
 
-    <section>
-      <h2>🚀 How to Use</h2>
-      <ol>
-        <li>Open <code>index.html</code> in any modern browser</li>
-        <li>Enter Gang Number & Mate Name</li>
-        <li>Enter Mandays & Rate per m³</li>
-        <li>Select number of measurements</li>
-        <li>Enter Length, Breadth, Height</li>
-        <li>View automatic calculations</li>
-        <li>Click <strong>Save</strong> to download report</li>
-      </ol>
-    </section>
+## 📸 Output
 
-    <section>
-      <h2>📂 Project Structure</h2>
-      <pre>
-MNREGA-Measurement-Calculator/
+The exported **PNG report** includes:
+
+- Gang number & mate name  
+- All measurements  
+- Total volume  
+- Total payment  
+- Mandays  
+- Rate of wage  
+
+✔ Clear  
+✔ Printable  
+✔ Shareable  
+✔ Official-friendly  
+
+---
+
+## 📂 Project Structure
+
+```text
+NREGA-Measurement-Calculator/
 │
 ├── index.html        # Main application
-├── README.html       # Documentation
-      </pre>
-    </section>
-
-    <section>
-      <h2>👨‍💻 Developer</h2>
-      <p><strong>Name:</strong> Aditya V. Dighore</p>
-      <p><strong>Role:</strong> Frontend Developer</p>
-      <p><strong>Focus:</strong> UI/UX, Mobile-first Web Apps, Utility Tools</p>
-    </section>
-
-    <section>
-      <h2>📄 License</h2>
-      <p>
-        Free to use for educational and government field work purposes.
-        Modification and redistribution are allowed with developer credit.
-      </p>
-    </section>
-
-    <footer>
-      © 2025 | Designed to simplify NREGA field measurements
-    </footer>
-
-  </div>
-</body>
-</html>
+├── README.md         # Documentation
