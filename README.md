@@ -2,58 +2,69 @@
      AESTHETIC PROJECT BANNER
 ======================= -->
 
-<h1 align="center">📏 NREGA Measurement Calculator</h1>
+<h1 align="center">📏 MGNREGA Measurement Calculator</h1>
 <h3 align="center">
-Offline • Mobile-First • Field-Ready Calculation Tool
+Offline • Mobile-First • Field-Ready Measurement Tool
 </h3>
 
 <br/>
 
 <p align="center">
-A clean, fast, and offline web app for calculating<br/>
-<b>earthwork volume, total payment, mandays, and wage rate</b><br/>
-under the <b>Mahatma Gandhi NREGA Scheme</b>.
+A fast, clean and offline web application for calculating<br/>
+<b>earthwork volume, total payment, mandays and wage rate</b><br/>
+under the <b>Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)</b>.
 </p>
 
 ---
 
 ## 🌿 About the Project
 
-**NREGA Measurement Calculator** is built specifically for **on-field usage**  
-by mates, supervisors, and engineers.
+**MGNREGA Measurement Calculator** is designed for **on-field usage** by:
 
-The focus is on:
+- 👷 Gang mates  
+- 🧑‍💼 Supervisors  
+- 🏗️ Engineers  
+- 📝 Measurement Book (MB) handlers  
+
+The application focuses on:
+
 - ✨ Zero confusion
-- ⚡ Instant calculation
+- ⚡ Instant calculations
 - 📱 One-hand mobile usage
-- 🖼️ Official-ready image reports
+- 🖼️ Official-ready PNG reports
+- 💾 Auto-save with LocalStorage
 
-No login. No backend. No internet required.
+No login.  
+No backend.  
+No internet required.
 
 ---
 
 ## ⭐ Key Features
 
 - 📱 **Mobile-first UI** (optimized for small screens)
+- 🌙 **Dark theme** for outdoor visibility
 - ➕ Supports **1–10 measurements**
 - 📐 Automatic **Volume Calculation (L × B × H)**
 - 💰 **Total Payment Calculation**
-- 📅 **Mandays Input**
-- 💸 **Rate of Wage Calculation**
-- 🧮 Live updates while typing
-- 🖼️ **One-tap PNG export** (official record ready)
-- 🌙 Dark theme for outdoor visibility
-- ⚡ **100% Offline**
+- 📅 **Mandays input**
+- 💸 **Rate of Wage (₹ / day)**
+- 🧮 Live calculation while typing
+- 💾 **Auto-save data (LocalStorage)**
+- 🖼️ **One-tap PNG export** (official format)
+- 📱 **WhatsApp sharing support**
+- ⚡ **100% Offline functionality**
 
 ---
 
 ## 🧑‍🏭 Use Cases
 
-- NREGA field measurements  
-- Earthwork & excavation calculation  
+- MGNREGA field measurements  
+- Earthwork & excavation calculations  
 - Gang-wise wage estimation  
-- Digital Measurement Book (MB) records  
+- Digital Measurement Book (MB) preparation  
 - Sharing work proof with officials  
+- Offline government field operations  
 
 ---
 
@@ -63,10 +74,11 @@ No login. No backend. No internet required.
   <img src="https://skillicons.dev/icons?i=html,css,js&theme=light" />
 </p>
 
-- **HTML5** — Structure  
-- **CSS3** — Dark UI & mobile layout  
-- **Vanilla JavaScript** — Logic & calculations  
-- **html2canvas** — Screenshot export  
+- **HTML5** — Structure
+- **CSS3** — Dark UI & mobile layout
+- **Vanilla JavaScript** — Calculation logic
+- **html2canvas** — PNG report generation
+- **LocalStorage** — Offline data persistence
 
 ✔ No framework  
 ✔ No backend  
@@ -76,28 +88,42 @@ No login. No backend. No internet required.
 
 ## 🚀 How to Use
 
-1. Open `index.html` in any browser (Chrome recommended)
-2. Enter:
-   - Gang Number
-   - Gang Mate Name
-   - Total Mandays
-3. Select number of measurements (1–10)
-4. Enter Length, Breadth & Height
-5. Enter Rate per m³
-6. Tap **💾 Save** to download PNG report
+1. Download or clone the project
+2. Open `index.html` in any modern browser (Chrome recommended)
+3. Enter:
+   - 🆔 Work Code  
+   - 🏗️ Gang Number  
+   - 👥 Gang Mate Name  
+   - 📅 Total Mandays  
+4. Select **number of measurements (1–10)**
+5. Enter:
+   - Length (m)
+   - Breadth (m)
+   - Height (m)
+6. Enter **Rate per m³**
+7. View:
+   - Total Volume
+   - Total Payment
+   - Rate of Wage
+8. Tap **💾 Save** to download PNG report  
+9. Tap **📱 Share** to send summary via WhatsApp  
 
 ---
 
-## 📸 Output
+## 📸 Output (PNG Report)
 
-The exported **PNG report** includes:
+The exported **PNG report** contains:
 
-- Gang number & mate name  
-- All measurements  
-- Total volume  
-- Total payment  
-- Mandays  
-- Rate of wage  
+- 📅 Date & time
+- 🆔 Work Code
+- 🏗️ Gang number
+- 👥 Gang mate name
+- 📏 All measurements (L × B × H)
+- 📦 Individual & total volume
+- 💰 Rate per m³
+- 💸 Total payment
+- 📅 Mandays
+- 🧮 Rate of wage
 
 ✔ Clear  
 ✔ Printable  
@@ -106,10 +132,18 @@ The exported **PNG report** includes:
 
 ---
 
+## 💾 Offline Support
+
+- All data is **automatically saved** using browser **LocalStorage**
+- Safe even if the browser is closed
+- Works without internet connectivity
+
+---
+
 ## 📂 Project Structure
 
 ```text
-NREGA-Measurement-Calculator/
+MGNREGA-Measurement-Calculator/
 │
-├── index.html        # Main application
-├── README.md         # Documentation
+├── index.html        # Complete application (HTML + CSS + JS)
+├── README.md         # Project documentation
