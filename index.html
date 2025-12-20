@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>NREGA Measurement Calculator</title>
+  <title>MGNREGA Measurement Calculator</title>
   <style>
     * {
       margin: 0;
@@ -321,12 +321,17 @@
 </head>
   <body>
     <div class="container">
+      <h1>MGNREGA Measurement Calculator</h1>
       <div class="controls">
       <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+            <label for="workCode" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">🆔 Work Code :</label>
+            <input type="text" id="workCode" placeholder="Enter Work Code" oninput="saveData()" style="width: 100%; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
+        </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
           <div style="display: flex; align-items: center; gap: 6px;">
             <label for="gangNumber" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">🏗️ Gang No. :</label>
-            <input type="text" id="gangNumber" placeholder="0" style="width: 40px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
+            <input type="text" id="gangNumber" placeholder="0" oninput="saveData()" style="width: 40px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
           </div>
           <div style="display: flex; align-items: center; gap: 6px;">
             <label for="mandays" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">📅 T. mdy :</label>
@@ -335,7 +340,7 @@
         </div>
         <div style="display: flex; align-items: center; gap: 6px;">
           <label for="gangName" style="font-weight: 300; color: #e0e0e0; white-space: nowrap;">👥 Gang Mate :</label>
-          <input type="text" id="gangName" placeholder="Enter gang mate" style="width: 210px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
+          <input type="text" id="gangName" placeholder="Enter gang mate" oninput="saveData()" style="width: 210px; padding: 4px; border: 1px solid #333333; border-radius: 4px; text-align: center; font-size: 14px; background: #000000; color: #e0e0e0;">
         </div>
             </div>
 
@@ -389,8 +394,9 @@
        </div>
       
       <div style="display: flex; justify-content: center; align-items: center; gap: 6px; flex-wrap: nowrap; margin-top: 4px; padding: 3px;">
-        <button class="btn" onclick="clearAll()" style="width: 130px; height: 40px;">Clear All</button>
-        <button class="btn" onclick="captureScreenshot()" style="background: #00FF00; color: #1a1a1a; width: 130px; height: 40px;">💾 Save</button>
+        <button class="btn" onclick="clearAll()" style="width: 90px; height: 40px; padding: 6px;">Clear</button>
+        <button class="btn" onclick="shareViaWhatsApp()" style="background: #25D366; color: #ffffff; width: 90px; height: 40px; padding: 6px;">📱 Share</button>
+        <button class="btn" onclick="captureScreenshot()" style="background: #00FF00; color: #1a1a1a; width: 90px; height: 40px; padding: 6px;">💾 Save</button>
       </div>
 
     </div>
@@ -504,10 +510,16 @@
       document.getElementById('avgPerDayPayment').textContent = 'Rs ' + avgPerDayPayment.toFixed(2);
       
       document.getElementById('summary').style.display = 'block';
+      saveData();
     }
 
     // Clear all inputs
     function clearAll() {
+      if (!confirm("Are you sure you want to clear all data? This cannot be undone.")) {
+        return;
+      }
+      localStorage.removeItem('nregaData');
+
       for (let i = 1; i <= currentMeasurementCount; i++) {
         document.getElementById(`length${i}`).value = '';
         document.getElementById(`breadth${i}`).value = '';
@@ -517,9 +529,15 @@
       
       document.getElementById('gangNumber').value = '';
       document.getElementById('gangName').value = '';
+      document.getElementById('workCode').value = '';
       document.getElementById('mandays').value = '';
       document.getElementById('globalRateInput').value = '';
       document.getElementById('summary').style.display = 'none';
+      
+      // Reset measurement count to 1 or keep as is? 
+      // Usually clear all might imply resetting the form completely.
+      // For now, keeping the count but clearing fields is safer behavior unless requested otherwise.
+      saveData(); // Save the cleared state (empty)
     }
     
     // Update from global rate input
@@ -544,7 +562,73 @@
     // Initialize the mobile view when page loads
     window.onload = function() {
       initializeMobileView();
+      loadData();
     };
+
+    // Save data to LocalStorage
+    function saveData() {
+      const data = {
+        workCode: document.getElementById('workCode').value,
+        gangNumber: document.getElementById('gangNumber').value,
+        gangName: document.getElementById('gangName').value,
+        mandays: document.getElementById('mandays').value,
+        rate: document.getElementById('globalRateInput').value,
+        count: currentMeasurementCount,
+        measurements: []
+      };
+      
+      for(let i=1; i<=currentMeasurementCount; i++) {
+         // Only save if elements exist
+         const l = document.getElementById(`length${i}`);
+         if(l) {
+            data.measurements.push({
+                l: l.value,
+                b: document.getElementById(`breadth${i}`).value,
+                d: document.getElementById(`depth${i}`).value
+            });
+         }
+      }
+      localStorage.setItem('nregaData', JSON.stringify(data));
+    }
+
+    // Load data from LocalStorage
+    function loadData() {
+      const dataStr = localStorage.getItem('nregaData');
+      if(!dataStr) return;
+      
+      try {
+        const data = JSON.parse(dataStr);
+        
+        if (data.workCode) document.getElementById('workCode').value = data.workCode;
+        if (data.gangNumber) document.getElementById('gangNumber').value = data.gangNumber;
+        if (data.gangName) document.getElementById('gangName').value = data.gangName;
+        if (data.mandays) document.getElementById('mandays').value = data.mandays;
+        if (data.rate) document.getElementById('globalRateInput').value = data.rate;
+        
+        if (data.count && data.count != currentMeasurementCount) {
+             document.getElementById('measurementCount').value = data.count;
+             currentMeasurementCount = parseInt(data.count);
+             initializeMobileView();
+        }
+        
+        if (data.measurements && Array.isArray(data.measurements)) {
+           data.measurements.forEach((m, index) => {
+              const i = index + 1;
+              if (i <= currentMeasurementCount) {
+                  document.getElementById(`length${i}`).value = m.l;
+                  document.getElementById(`breadth${i}`).value = m.b;
+                  document.getElementById(`depth${i}`).value = m.d;
+                  calculateMeasurement(i);
+              }
+           });
+        }
+        
+        updateSummary();
+        
+      } catch (e) {
+        console.error("Error loading data", e);
+      }
+    }
 
     // Capture full page screenshot and save to storage
     function captureScreenshot() {
@@ -554,19 +638,24 @@
       document.querySelector('button[onclick="captureScreenshot()"]').disabled = true;
 
       // Create table data
+      const workCode = document.getElementById('workCode').value || 'N/A';
       const gangNumber = document.getElementById('gangNumber').value || 'N/A';
       const gangName = document.getElementById('gangName').value || 'N/A';
       const mandays = document.getElementById('mandays').value || '0';
       const rate = document.getElementById('globalRateInput').value || '0';
+      const now = new Date();
+      const dateStr = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
       
       // Create table HTML
       let tableHTML = `
         <div style="background: #000000; color: #ffffff; padding: 20px; font-family: Arial, sans-serif;">
           <div style="text-align: center; margin-bottom: 20px;">
-            <h2 style="color: #00FF00; margin: 0;">NREGA CALCULATOR</h2>
+            <h2 style="color: #00FF00; margin: 0;">MGNREGA CALCULATOR</h2>
+            <div style="color: #888; font-size: 14px; margin-top: 5px;">${dateStr}</div>
             <div style="margin: 15px 0;">
-              <div style="color: #e0e0e0; font-weight: bold; font-size: 22px; margin-bottom: 5px;">Gang No.: ${gangNumber}</div>
-              <div style="color: #e0e0e0; font-weight: bold; font-size: 22px;">Gang Mate: ${gangName}</div>
+              <div style="color: #e0e0e0; font-weight: bold; font-size: 18px; margin-bottom: 5px;">Work Code: ${workCode}</div>
+              <div style="color: #e0e0e0; font-weight: bold; font-size: 18px; margin-bottom: 5px;">Gang No.: ${gangNumber}</div>
+              <div style="color: #e0e0e0; font-weight: bold; font-size: 18px;">Gang Mate: ${gangName}</div>
             </div>
           </div>
           
@@ -669,7 +758,7 @@
                             String(now.getMinutes()).padStart(2, '0') + 
                             String(now.getSeconds()).padStart(2, '0');
             
-            const filename = `NREGA_Gang${gangNumber}_${timestamp}.png`;
+            const filename = `MGNREGA_Gang${gangNumber}_${timestamp}.png`;
             link.download = filename;
             link.href = url;
             
@@ -716,7 +805,24 @@
         document.querySelector('button[onclick="captureScreenshot()"]').disabled = false;
       });
     }
+
+    function shareViaWhatsApp() {
+        const workCode = document.getElementById('workCode').value || 'N/A';
+        const gangNumber = document.getElementById('gangNumber').value || 'N/A';
+        const totalVolume = document.getElementById('summaryVolume').textContent || '0.00 m³';
+        const totalPayment = document.getElementById('summaryPayment').textContent || 'Rs 0.00';
+        const dateStr = new Date().toLocaleDateString();
+
+        const text = `*MGNREGA Measurement Report*
+📅 Date: ${dateStr}
+🆔 Work Code: ${workCode}
+🏗 Gang No: ${gangNumber}
+📦 Total Vol: ${totalVolume}
+💰 Payment: ${totalPayment}`;
+
+        const encodedText = encodeURIComponent(text);
+        window.open(`https://wa.me/?text=${encodedText}`, '_blank');
+    }
    </script>
-   <h1>Visual Identity</h1>
 </body>
 </html>
